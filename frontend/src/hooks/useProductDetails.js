@@ -1,5 +1,4 @@
 import { useCallback, useState } from "react";
-import { useDispatch } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { addToCart } from "../slices/cartSlice";
@@ -10,6 +9,7 @@ import {
   useUpdateProductMutation,
 } from "../slices/productSlice";
 import { INITIAL_PRODUCT_FORM } from "../utils/constant";
+import usePersistCartAction from "./usePersistCartAction";
 
 const createProductFormData = (productForm) => {
   const formData = new FormData();
@@ -30,7 +30,7 @@ const createProductFormData = (productForm) => {
 };
 
 const useProductDetails = ({ product } = {}) => {
-  const dispatch = useDispatch();
+  const persistCartAction = usePersistCartAction();
   const navigate = useNavigate();
   const { id: productId, pageNumber } = useParams();
   const {
@@ -74,10 +74,12 @@ const useProductDetails = ({ product } = {}) => {
       "Could not save product."
     : "";
 
-  const addToCartHandler = useCallback(() => {
-    dispatch(addToCart({ ...product, qty }));
-    navigate("/cart");
-  }, [dispatch, navigate, product, qty]);
+  const addToCartHandler = useCallback(async () => {
+    const saved = await persistCartAction(addToCart({ ...product, qty }));
+    if (saved) {
+      navigate("/cart");
+    }
+  }, [navigate, persistCartAction, product, qty]);
 
   const openCreateProductModal = useCallback(() => {
     resetCreateProduct();

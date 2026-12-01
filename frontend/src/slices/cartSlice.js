@@ -1,9 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { updateCart } from "../utils/function";
 
-const initialState = localStorage.getItem("cart")
-  ? JSON.parse(localStorage.getItem("cart"))
-  : { cartItems: [] };
+const initialState = { cartItems: [] };
 
 const cartSlice = createSlice({
   name: "cart",
@@ -11,7 +9,7 @@ const cartSlice = createSlice({
   reducers: {
     addToCart: (state, action) => {
       const item = action.payload;
-      const existItem = state.cartItems.find((x) => x._id === item._id);
+      const existItem = state.cartItems.some((x) => x._id === item._id);
       if (existItem) {
         state.cartItems = state.cartItems.map((x) =>
           x._id === item._id
@@ -43,10 +41,21 @@ const cartSlice = createSlice({
     savePaymentMethod: (state, action) => {
       state.paymentMethod = action.payload;
       updateCart(state);
-    }
+    },
+    hydrateCart: (state, action) => {
+      Object.assign(state, action.payload);
+      updateCart(state);
+    },
   },
 });
 
-export const { addToCart, removeFromCart,clearCart, saveShippingAddress, savePaymentMethod } = cartSlice.actions;
+export const {
+  addToCart,
+  removeFromCart,
+  clearCart,
+  saveShippingAddress,
+  savePaymentMethod,
+  hydrateCart,
+} = cartSlice.actions;
 
 export default cartSlice.reducer;

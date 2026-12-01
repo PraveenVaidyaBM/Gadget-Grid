@@ -1,9 +1,9 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  userInfo: localStorage.getItem("userInfo")
-    ? JSON.parse(localStorage.getItem("userInfo"))
-    : null,
+  userInfo: null,
+  initialized: false,
+  error: null,
 };
 
 const authSlice = createSlice({
@@ -12,15 +12,30 @@ const authSlice = createSlice({
   reducers: {
     setCredentials: (state, action) => {
       state.userInfo = action.payload;
-      localStorage.setItem("userInfo", JSON.stringify(action.payload));
+      state.initialized = true;
+      state.error = null;
+    },
+    finishAuthInitialization: (state) => {
+      state.initialized = true;
+      state.error = null;
+    },
+    failAuthInitialization: (state, action) => {
+      state.initialized = true;
+      state.error = action.payload;
     },
     logout: (state) => {
       state.userInfo = null;
-      localStorage.removeItem("userInfo");
+      state.initialized = true;
+      state.error = null;
     }
   },
 });
 
-export const { setCredentials, logout } = authSlice.actions;
+export const {
+  setCredentials,
+  finishAuthInitialization,
+  failAuthInitialization,
+  logout,
+} = authSlice.actions;
 
 export default authSlice.reducer;

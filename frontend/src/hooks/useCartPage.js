@@ -1,10 +1,11 @@
 import { useCallback, useMemo } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { addToCart, removeFromCart } from "../slices/cartSlice";
+import usePersistCartAction from "./usePersistCartAction";
 
 const useCartPage = () => {
-  const dispatch = useDispatch();
+  const persistCartAction = usePersistCartAction();
   const navigate = useNavigate();
   const cartItems = useSelector((state) => state.cart.cartItems);
 
@@ -21,12 +22,13 @@ const useCartPage = () => {
   );
 
   const addToCartHandler = useCallback(
-    (product, qty) => dispatch(addToCart({ ...product, qty })),
-    [dispatch],
+    (product, qty) =>
+      persistCartAction(addToCart({ ...product, qty })),
+    [persistCartAction],
   );
   const removeFromCartHandler = useCallback(
-    (productId) => dispatch(removeFromCart(productId)),
-    [dispatch],
+    (productId) => persistCartAction(removeFromCart(productId)),
+    [persistCartAction],
   );
   const checkoutHandler = useCallback(
     () => navigate("/login?redirect=/shipping"),

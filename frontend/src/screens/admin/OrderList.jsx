@@ -1,5 +1,8 @@
 import { Table, Button } from "react-bootstrap";
+<<<<<<< HEAD
 import { LinkContainer } from "react-router-bootstrap";
+=======
+>>>>>>> 2748915 (master)
 import { FaTimes } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
@@ -19,7 +22,11 @@ function OrderList() {
       {isLoading ? (
         <Loader />
       ) : error ? (
+<<<<<<< HEAD
         <Message variant="danger">{error}</Message>
+=======
+        <Message variant="danger">{error?.data?.message || error?.error}</Message>
+>>>>>>> 2748915 (master)
       ) : (
         <Table striped hover responsive className="table-sm">
           <thead>

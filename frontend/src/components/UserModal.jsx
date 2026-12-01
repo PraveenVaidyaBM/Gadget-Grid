@@ -18,11 +18,7 @@ function UserModal({
           <Modal.Title>Edit User</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-<<<<<<< HEAD
-          {error && <Message variant="danger">{error}</Message>}
-=======
           {error && <Message variant="danger">{error?.data?.message || error?.error}</Message>}
->>>>>>> 2748915 (master)
           <Form.Group controlId="userName" className="mb-3">
             <Form.Label>Name</Form.Label>
             <Form.Control

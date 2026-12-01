@@ -78,11 +78,7 @@ const App = () => {
     return (
       <>
         <Container className="mt-4">
-<<<<<<< HEAD
-          <Message variant="danger">{authError}</Message>
-=======
           <Message variant="danger">{authError?.data?.message || authError?.error}</Message>
->>>>>>> 2748915 (master)
         </Container>
         <ToastContainer />
       </>

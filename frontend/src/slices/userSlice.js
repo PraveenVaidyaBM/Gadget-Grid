@@ -45,6 +45,9 @@ const usersApiSlice = apiSlice.injectEndpoints({
         body: data,
       }),
     }),
+    getProfile: builder.query({
+      query: () => `${USERS_URL}/profile`,
+    }),
     profile: builder.mutation({
       query: (data) => ({
         url: `${USERS_URL}/profile`,
@@ -67,6 +70,7 @@ export const {
   useUpdateUserMutation,
   useDeleteUserMutation,
   useLoginMutation,
+  useGetProfileQuery,
   useLogoutMutation,
   useRegisterMutation,
   useProfileMutation,

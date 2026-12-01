@@ -1,10 +1,10 @@
 import { useCallback, useState } from "react";
-import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { savePaymentMethod } from "../slices/cartSlice";
+import usePersistCartAction from "./usePersistCartAction";
 
 const usePayment = () => {
-  const dispatch = useDispatch();
+  const persistCartAction = usePersistCartAction();
   const navigate = useNavigate();
 
   const [paymentMethod, setPaymentMethod] = useState("PayPal");
@@ -13,11 +13,16 @@ const usePayment = () => {
     setPaymentMethod(event.target.value);
   }, []);
 
-  const submitHandler = useCallback((event) => {
-    event.preventDefault();
-    dispatch(savePaymentMethod(paymentMethod));
-    navigate("/placeorder");
-  }, []);
+  const submitHandler = useCallback(
+    async (event) => {
+      event.preventDefault();
+      const saved = await persistCartAction(savePaymentMethod(paymentMethod));
+      if (saved) {
+        navigate("/placeorder");
+      }
+    },
+    [navigate, paymentMethod, persistCartAction],
+  );
 
   return {
     paymentMethod,

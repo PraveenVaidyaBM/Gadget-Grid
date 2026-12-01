@@ -13,16 +13,15 @@ import userRoutes from "./routes/userRoute.js";
 import productRoutes from "./routes/productRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 import orderRoutes from "./routes/orderRoutes.js";
+import cartRoutes from "./routes/cartRoutes.js";
 import { UPLOADS_DIRECTORY } from "./middleware/productImageUpload.js";
 
 // define the port
 const PORT = process.env.PORT || 5000;
 
-// connect to database
-connectDB();
-
 // initialize the app
 const app = express();
+app.disable("x-powered-by");
 
 if (process.env.NODE_ENV === "development") {
   app.use(
@@ -60,6 +59,9 @@ app.use("/api/products", productRoutes);
 // use order routes
 app.use("/api/orders", orderRoutes);
 
+// use cart routes
+app.use("/api/cart", cartRoutes);
+
 // use paypal routes
 app.use("/api/config/paypal", (req, res) =>
   res.send({ clientId: process.env.PAYPAL_CLIENT_ID }),
@@ -88,7 +90,8 @@ if (process.env.NODE_ENV === "production") {
 app.use(notFound);
 app.use(errorHandler);
 
-// start the server on defined port
+await connectDB();
+
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on port ${PORT}`);
 });

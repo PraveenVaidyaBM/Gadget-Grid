@@ -1,12 +1,13 @@
 import { useCallback, useMemo } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { saveShippingAddress } from "../slices/cartSlice";
 import useFormState from "./useFormState";
+import usePersistCartAction from "./usePersistCartAction";
 
 const useShippingForm = () => {
-  const dispatch = useDispatch();
+  const persistCartAction = usePersistCartAction();
   const navigate = useNavigate();
   const shippingAddress = useSelector((state) => state.cart.shippingAddress);
   
@@ -22,7 +23,7 @@ const useShippingForm = () => {
   );
 
   const submitHandler = useCallback(
-    (event) => {
+    async (event) => {
       event.preventDefault();
       const shippingAddress = Object.fromEntries(
         Object.entries(values).map(([field, value]) => [field, value.trim()]),
@@ -32,10 +33,14 @@ const useShippingForm = () => {
         return;
       }
 
-      dispatch(saveShippingAddress(shippingAddress));
-      navigate("/payment");
+      const saved = await persistCartAction(
+        saveShippingAddress(shippingAddress),
+      );
+      if (saved) {
+        navigate("/payment");
+      }
     },
-    [dispatch, navigate, values],
+    [navigate, persistCartAction, values],
   );
 
   return { values, handleChange, submitHandler, isComplete };
